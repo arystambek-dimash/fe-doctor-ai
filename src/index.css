@@ -93,13 +93,15 @@
     scroll-behavior: smooth;
     /* Ensure full height on iOS */
     height: -webkit-fill-available;
+    width: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    /* Prevent iOS bounce/overscroll */
-    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: auto;
     /* Full height handling for iOS */
     min-height: 100vh;
     min-height: -webkit-fill-available;
@@ -108,14 +110,25 @@
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
+    width: 100%;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* iOS viewport fix */
   #root {
     min-height: 100vh;
     min-height: -webkit-fill-available;
+    width: 100%;
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 
   ::selection {

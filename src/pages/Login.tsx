@@ -94,7 +94,7 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="flex min-h-screen min-h-[100dvh] overflow-x-hidden">
       {/* Left Side - Branding & Features (Hidden on mobile) */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         {/* Gradient Background */}
@@ -177,16 +177,16 @@ export const Login: React.FC = () => {
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="flex-1 flex flex-col min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      <div className="flex min-h-screen min-h-[100dvh] flex-1 flex-col bg-gradient-to-br from-gray-50 to-white">
         {/* Mobile Header */}
-        <header className="lg:hidden p-4 flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-2 group">
-            <div className="h-9 w-9 rounded-xl healthcare-gradient flex items-center justify-center shadow-sm">
+        <header className="flex items-center justify-between gap-3 p-4 lg:hidden">
+          <Link to="/" className="group inline-flex min-w-0 items-center gap-2">
+            <div className="healthcare-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-sm">
               <HeartPulse className="h-5 w-5 text-white" />
             </div>
-            <span className="font-bold text-gradient">{t('brand.name')}</span>
+            <span className="text-gradient truncate font-bold">{t('brand.name')}</span>
           </Link>
-          <LanguageSwitcher />
+          <LanguageSwitcher className="shrink-0" />
         </header>
 
         {/* Desktop Language Switcher */}
@@ -195,19 +195,19 @@ export const Login: React.FC = () => {
         </div>
 
         {/* Main Content */}
-        <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
-          <div className="w-full max-w-md">
+        <main className="flex flex-1 items-start justify-center overflow-y-auto px-4 pb-6 pt-[clamp(2rem,8vh,5rem)] sm:px-6 sm:py-8 lg:items-center">
+          <div className="w-full max-w-[27rem]">
             {/* Welcome Header */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center mb-8"
+              className="mb-6 text-center sm:mb-8"
             >
-              <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 shadow-lg shadow-teal-500/25 mx-auto mb-4">
-                <HeartPulse className="h-8 w-8 text-white" />
+              <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 shadow-lg shadow-teal-500/25 sm:h-16 sm:w-16">
+                <HeartPulse className="h-7 w-7 text-white sm:h-8 sm:w-8" />
               </div>
               <h1 className="text-2xl font-bold text-gray-900">{t('login.title')}</h1>
-              <p className="text-muted-foreground mt-1">{t('login.subtitle')}</p>
+              <p className="mt-1 text-sm text-muted-foreground sm:text-base">{t('login.subtitle')}</p>
             </motion.div>
 
             {/* Form Card */}
@@ -215,9 +215,9 @@ export const Login: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 p-6 sm:p-8"
+              className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xl shadow-gray-200/50 sm:p-8"
             >
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                 {/* Success Message */}
                 <AnimatePresence>
                   {successMessage && (
@@ -263,6 +263,10 @@ export const Login: React.FC = () => {
                       required
                       autoFocus
                       autoComplete="email"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      inputMode="email"
+                      enterKeyHint="next"
                       className="h-12 text-base pl-10 bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                     />
                   </div>
@@ -291,6 +295,7 @@ export const Login: React.FC = () => {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       autoComplete="current-password"
+                      enterKeyHint="go"
                       className="h-12 text-base pl-10 bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                     />
                   </div>
@@ -300,7 +305,7 @@ export const Login: React.FC = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white shadow-lg shadow-teal-500/25 text-base"
+                  className="h-12 w-full whitespace-normal bg-gradient-to-r from-teal-500 to-cyan-500 text-base text-white shadow-lg shadow-teal-500/25 hover:from-teal-600 hover:to-cyan-600"
                 >
                   {loading ? (
                     <>
@@ -332,7 +337,7 @@ export const Login: React.FC = () => {
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full h-12 border-gray-200 hover:bg-gray-50 text-base"
+                    className="h-12 w-full whitespace-normal border-gray-200 text-base hover:bg-gray-50"
                   >
                     {t('login.createAccount')}
                   </Button>
@@ -345,7 +350,7 @@ export const Login: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
-              className="text-center text-xs text-muted-foreground mt-8"
+              className="mt-6 text-center text-xs text-muted-foreground sm:mt-8"
             >
               {t('login.secureNote')}
             </motion.p>

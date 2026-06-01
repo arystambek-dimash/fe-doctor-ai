@@ -103,17 +103,19 @@ const DoctorRecommendationCard: React.FC<{
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mt-4 p-4 rounded-xl bg-gradient-to-r from-teal-50 to-cyan-50 border border-teal-200"
+      className="mt-4 max-w-full overflow-hidden rounded-xl border border-teal-200 bg-gradient-to-r from-teal-50 to-cyan-50 p-4"
     >
       {/* Header with urgency badge */}
-      <div className="flex items-center gap-2 mb-3">
-        <Stethoscope className="h-5 w-5 text-teal-600" />
-        <h4 className="font-semibold text-teal-900">
-          {hasPlatformDoctors ? t('aiConsultation.recommendedDoctors') : t('aiConsultation.externalResources')}
-        </h4>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <Stethoscope className="h-5 w-5 shrink-0 text-teal-600" />
+          <h4 className="min-w-0 font-semibold text-teal-900">
+            {hasPlatformDoctors ? t('aiConsultation.recommendedDoctors') : t('aiConsultation.externalResources')}
+          </h4>
+        </div>
         <Badge
           className={cn(
-            'ml-auto capitalize',
+            'ml-auto w-fit shrink-0 capitalize',
             recommendation.urgency === 'emergency'
               ? 'bg-red-100 text-red-700'
               : recommendation.urgency === 'high'
@@ -133,28 +135,28 @@ const DoctorRecommendationCard: React.FC<{
           {recommendation.recommended_doctors!.map((doctor) => (
             <div
               key={doctor.id}
-              className="p-3 rounded-lg bg-white border border-teal-100 flex items-center justify-between"
+              className="flex flex-col gap-3 rounded-lg border border-teal-100 bg-white p-3 sm:flex-row sm:items-center sm:justify-between"
             >
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white font-semibold">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 font-semibold text-white">
                   {doctor.name.charAt(0)}
                 </div>
-                <div>
-                  <p className="font-medium text-gray-900">{doctor.name}</p>
-                  <p className="text-sm text-gray-500">
+                <div className="min-w-0">
+                  <p className="break-words font-medium text-gray-900">{doctor.name}</p>
+                  <p className="break-words text-sm text-gray-500">
                     {doctor.specialization} • {doctor.experience_years} {t('common.years')}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1 text-amber-500">
+              <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+                <div className="flex shrink-0 items-center gap-1 text-amber-500">
                   <Star className="h-4 w-4 fill-current" />
                   <span className="font-medium">{doctor.rating?.toFixed(1)}</span>
                 </div>
                 <Button
                   size="sm"
                   onClick={() => onBookDoctor(doctor.id)}
-                  className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600"
+                  className="shrink-0 whitespace-normal bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600"
                 >
                   {t('aiConsultation.bookAppointment')}
                 </Button>
@@ -557,16 +559,16 @@ export const AIConsultation: React.FC = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="space-y-6 h-[calc(100vh-200px)] flex flex-col"
+      className="flex h-[calc(100dvh-12.5rem)] min-h-0 flex-col space-y-4 overflow-hidden sm:space-y-6 lg:h-[calc(100vh-200px)]"
     >
       {/* Header */}
-      <div className="flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3">
+      <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => setSelectedSession(null)}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <div>
-            <h1 className="text-xl font-bold">Consultation #{selectedSession}</h1>
+          <div className="min-w-0">
+            <h1 className="break-words text-xl font-bold">Consultation #{selectedSession}</h1>
             <p className="text-sm text-muted-foreground">
               {currentSession && format(new Date(currentSession.created_at), 'MMMM dd, yyyy • HH:mm')}
             </p>
@@ -576,7 +578,7 @@ export const AIConsultation: React.FC = () => {
           <Button
             onClick={handleRunTriage}
             disabled={createTriageMutation.isPending}
-            className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600"
+            className="max-w-full shrink-0 self-start whitespace-normal bg-gradient-to-r from-teal-500 to-cyan-500 text-center leading-tight hover:from-teal-600 hover:to-cyan-600 sm:self-auto"
           >
             {createTriageMutation.isPending ? (
               <>
@@ -601,10 +603,10 @@ export const AIConsultation: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
           >
-            <Card className="border-teal-200 bg-gradient-to-r from-teal-50 to-cyan-50">
+            <Card className="overflow-hidden border-teal-200 bg-gradient-to-r from-teal-50 to-cyan-50">
               <CardHeader className="pb-2">
-                <CardTitle className="text-teal-900 flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-teal-600" />
+                <CardTitle className="flex min-w-0 items-center gap-2 text-teal-900">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
                   {t('aiConsultation.consultationAnalysis')}
                 </CardTitle>
               </CardHeader>
@@ -655,20 +657,20 @@ export const AIConsultation: React.FC = () => {
                       {triageResult.candidates.map((candidate) => (
                         <div
                           key={candidate.id}
-                          className="p-3 rounded-xl bg-white border border-teal-100 flex items-center justify-between"
+                          className="flex flex-col gap-3 rounded-xl border border-teal-100 bg-white p-3 sm:flex-row sm:items-center sm:justify-between"
                         >
-                          <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white font-semibold">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 font-semibold text-white">
                               {candidate.doctor_name?.charAt(0) || 'D'}
                             </div>
-                            <div>
-                              <p className="font-medium text-gray-900">Dr. {candidate.doctor_name}</p>
-                              <p className="text-sm text-gray-500">
+                            <div className="min-w-0">
+                              <p className="break-words font-medium text-gray-900">Dr. {candidate.doctor_name}</p>
+                              <p className="break-words text-sm text-gray-500">
                                 {candidate.specialization_name} • {candidate.doctor_experience_years} years
                               </p>
                             </div>
                           </div>
-                          <div className="flex items-center gap-1 text-amber-500">
+                          <div className="flex shrink-0 items-center gap-1 text-amber-500">
                             <Star className="h-4 w-4 fill-current" />
                             <span className="font-medium">{candidate.doctor_rating?.toFixed(1)}</span>
                           </div>
@@ -684,8 +686,8 @@ export const AIConsultation: React.FC = () => {
       </AnimatePresence>
 
       {/* Chat Messages */}
-      <Card className="flex-1 flex flex-col overflow-hidden">
-        <CardContent className="flex-1 overflow-y-auto p-4 space-y-4">
+      <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <CardContent className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden p-3 sm:p-4">
           {messages.map((message) => {
             const isAssistant = message.role === 'assistant';
             const { text, recommendation } = isAssistant
@@ -697,7 +699,7 @@ export const AIConsultation: React.FC = () => {
                 key={message.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className={cn('flex gap-3', message.role === 'user' ? 'flex-row-reverse' : '')}
+                className={cn('flex min-w-0 gap-3 overflow-hidden', message.role === 'user' ? 'flex-row-reverse' : '')}
               >
                 <Avatar className="h-8 w-8 shrink-0">
                   <AvatarFallback
@@ -710,7 +712,7 @@ export const AIConsultation: React.FC = () => {
                     {message.role === 'user' ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
                   </AvatarFallback>
                 </Avatar>
-                <div className="max-w-[80%]">
+                <div className="min-w-0 max-w-[calc(100%-2.75rem)] sm:max-w-[80%]">
                   <div
                     className={cn(
                       'rounded-2xl p-4',
@@ -719,7 +721,7 @@ export const AIConsultation: React.FC = () => {
                         : 'bg-gray-100'
                     )}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{text}</p>
+                    <p className="whitespace-pre-wrap break-words text-sm">{text}</p>
                     <p
                       className={cn(
                         'text-xs mt-2',
@@ -761,8 +763,8 @@ export const AIConsultation: React.FC = () => {
         </CardContent>
 
         {/* Input Area */}
-        <div className="border-t p-4 shrink-0">
-          <div className="flex gap-3">
+        <div className="shrink-0 border-t p-3 sm:p-4">
+          <div className="flex min-w-0 gap-2 sm:gap-3">
             <Textarea
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
@@ -774,14 +776,14 @@ export const AIConsultation: React.FC = () => {
               }}
               placeholder={t('aiConsultation.typeMessage')}
               rows={1}
-              className="resize-none min-h-[44px] border-gray-200 focus:border-teal-300"
+              className="min-h-[44px] min-w-0 flex-1 resize-none border-gray-200 focus:border-teal-300"
               disabled={isSending || currentSession?.status === 'closed'}
             />
             <Button
               onClick={handleSendMessage}
               disabled={!inputMessage.trim() || isSending || currentSession?.status === 'closed'}
               size="icon"
-              className="h-11 w-11 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600"
+              className="h-11 w-11 shrink-0 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600"
             >
               {isSending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

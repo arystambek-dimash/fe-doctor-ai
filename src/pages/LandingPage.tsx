@@ -58,13 +58,13 @@ const HeroSection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =
   const { t } = useTranslation();
 
   return (
-    <section className="relative pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 lg:pb-32 px-4 sm:px-6 overflow-hidden">
+    <section className="relative overflow-hidden px-4 pb-12 pt-[calc(env(safe-area-inset-top)+4.5rem)] sm:px-6 sm:pb-20 sm:pt-24 lg:pb-32 lg:pt-28">
       {/* Background decorative elements */}
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[image:var(--hero-gradient)] opacity-[0.03] rounded-full blur-3xl -translate-y-1/3 translate-x-1/4" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent opacity-[0.04] rounded-full blur-3xl translate-y-1/3 -translate-x-1/4" />
       <div className="absolute inset-0 bg-medical-pattern opacity-20 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -72,7 +72,7 @@ const HeroSection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 text-primary text-sm font-medium mb-6 border border-primary/10">
+          <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-4 py-2 text-sm font-medium text-primary sm:mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -81,13 +81,13 @@ const HeroSection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =
           </div>
 
           {/* Headline */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[3.5rem] xl:text-6xl font-bold text-foreground leading-[1.15] mb-4 sm:mb-6 tracking-tight">
+          <h1 className="mb-4 text-[2rem] font-bold leading-[1.12] tracking-tight text-foreground sm:mb-6 sm:text-3xl md:text-4xl lg:text-[3.5rem] xl:text-6xl">
             {t('landing.hero.title')},{' '}
             <span className="hero-text-gradient">{t('landing.hero.titleHighlight', 'Simplified')}</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-6 sm:mb-8 leading-relaxed">
+          <p className="mb-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:mb-8 sm:text-lg md:text-xl">
             {t('landing.hero.subtitle')}
           </p>
 
@@ -95,20 +95,20 @@ const HeroSection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =
           <Button
             variant="hero"
             size="lg"
-            className="gap-2 text-base px-8 h-14 rounded-xl shadow-lg shadow-primary/20"
+            className="h-[3.25rem] w-full gap-2 rounded-xl px-8 text-base shadow-lg shadow-primary/20 sm:h-14 sm:w-auto"
             onClick={onGetStarted}
           >
             {t('landing.hero.cta')} <ArrowRight className="w-5 h-5" />
           </Button>
 
           {/* Trust indicators */}
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="mt-8 flex flex-col gap-5 sm:mt-10 sm:flex-row sm:items-center sm:gap-6">
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <div
                     key={i}
-                    className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-cyan-500 border-[3px] border-background flex items-center justify-center text-xs font-bold text-white shadow-md"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-background bg-gradient-to-br from-primary to-cyan-500 text-xs font-bold text-white shadow-md sm:h-10 sm:w-10"
                   >
                     {String.fromCharCode(64 + i)}
                   </div>
@@ -120,7 +120,7 @@ const HeroSection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =
                     <Star key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <p className="text-sm text-muted-foreground mt-0.5">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   <strong className="text-foreground">50,000+</strong> {t('landing.hero.patients', 'happy patients')}
                 </p>
               </div>
@@ -209,7 +209,7 @@ const HeroSection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =
           <img
             src={heroImage}
             alt="Doctor using digital healthcare platform"
-            className="relative z-10 w-full max-w-lg drop-shadow-2xl"
+            className="relative z-10 w-full max-w-[20rem] drop-shadow-2xl sm:max-w-lg"
           />
         </motion.div>
       </div>
@@ -265,28 +265,28 @@ const StatsSection: React.FC = () => {
 
   return (
     <motion.section
-      className="py-20 bg-gradient-to-b from-gray-50/80 to-white"
+      className="bg-gradient-to-b from-gray-50/80 to-white py-14 sm:py-20"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-100px' }}
       variants={staggerContainer}
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-4 lg:gap-12">
           {stats.map((stat, index) => (
             <motion.div
               key={index}
-              className="relative text-center p-6 rounded-2xl bg-white border border-gray-100 shadow-sm"
+              className="relative rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm sm:p-6"
               variants={fadeInUp}
             >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <stat.icon className="h-6 w-6 text-primary" />
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 sm:mb-4 sm:h-12 sm:w-12">
+                <stat.icon className="h-5 w-5 text-primary sm:h-6 sm:w-6" />
               </div>
-              <div className="text-3xl md:text-4xl font-bold text-foreground mb-1">
+              <div className="mb-1 text-2xl font-bold text-foreground sm:text-3xl md:text-4xl">
                 {stat.value}
                 {stat.suffix && <span className="text-muted-foreground text-xl">{stat.suffix}</span>}
               </div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="text-xs text-muted-foreground sm:text-sm">{stat.label}</div>
             </motion.div>
           ))}
         </div>
@@ -323,10 +323,10 @@ const BenefitsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          className="text-center mb-16"
+          className="mb-10 text-center sm:mb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -336,16 +336,16 @@ const BenefitsSection: React.FC = () => {
             <Sparkles className="h-4 w-4" />
             {t('landing.benefits.badge', 'Why Choose Us')}
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
             {t('landing.benefits.title', 'Healthcare That Works For You')}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
             {t('landing.benefits.subtitle', 'Experience the difference with our patient-first approach')}
           </p>
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
@@ -354,7 +354,7 @@ const BenefitsSection: React.FC = () => {
           {benefits.map((benefit, index) => (
             <motion.div
               key={index}
-              className="group relative p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all duration-300"
+              className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:border-primary/20 hover:shadow-xl sm:p-6"
               variants={fadeInUp}
             >
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/10 to-cyan-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
@@ -420,10 +420,10 @@ const FeaturesSection: React.FC = () => {
   ];
 
   return (
-    <section id="features" className="py-20 md:py-28 bg-gray-50/50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="features" className="bg-gray-50/50 py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          className="text-center mb-16"
+          className="mb-10 text-center sm:mb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -433,16 +433,16 @@ const FeaturesSection: React.FC = () => {
             <Zap className="h-4 w-4" />
             {t('landing.features.badge', 'Powerful Features')}
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
             {t('landing.features.title')}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
             {t('landing.features.subtitle')}
           </p>
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
@@ -451,7 +451,7 @@ const FeaturesSection: React.FC = () => {
           {features.map((feature, index) => (
             <motion.div
               key={index}
-              className="group relative p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
+              className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-lg sm:p-6"
               variants={fadeInUp}
             >
               {/* Hover gradient overlay */}
@@ -511,10 +511,10 @@ const HowItWorksSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          className="text-center mb-16"
+          className="mb-10 text-center sm:mb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -524,16 +524,16 @@ const HowItWorksSection: React.FC = () => {
             <Sparkles className="h-4 w-4" />
             {t('landing.howItWorks.badge', 'Simple Process')}
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
             {t('landing.howItWorks.title', 'How It Works')}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
             {t('landing.howItWorks.subtitle', 'Get started in just 4 simple steps')}
           </p>
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
@@ -550,10 +550,10 @@ const HowItWorksSection: React.FC = () => {
 
               <div className="text-center">
                 <div className="relative inline-flex mb-6">
-                  <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-primary/5 to-cyan-500/5 flex items-center justify-center border border-primary/10">
-                    <step.icon className="h-12 w-12 text-primary" />
+                  <div className="flex h-24 w-24 items-center justify-center rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/5 to-cyan-500/5 sm:h-28 sm:w-28">
+                    <step.icon className="h-10 w-10 text-primary sm:h-12 sm:w-12" />
                   </div>
-                  <div className="absolute -top-3 -right-3 w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-cyan-500 flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-primary/30">
+                  <div className="absolute -right-3 -top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-cyan-500 text-lg font-bold text-white shadow-lg shadow-primary/30">
                     {step.step}
                   </div>
                 </div>
@@ -599,10 +599,10 @@ const TestimonialsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-gray-50/50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="bg-gray-50/50 py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          className="text-center mb-16"
+          className="mb-10 text-center sm:mb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -612,16 +612,16 @@ const TestimonialsSection: React.FC = () => {
             <Star className="h-4 w-4" />
             {t('landing.testimonials.badge', 'Testimonials')}
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
             {t('landing.testimonials.title', 'Loved by Thousands')}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
             {t('landing.testimonials.subtitle', 'See what our users have to say')}
           </p>
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-3 gap-6"
+          className="grid gap-4 sm:gap-6 md:grid-cols-3"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
@@ -630,7 +630,7 @@ const TestimonialsSection: React.FC = () => {
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={index}
-              className="relative p-6 rounded-2xl bg-white border border-gray-100 shadow-sm"
+              className="relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6"
               variants={fadeInUp}
             >
               {/* Quote mark */}
@@ -698,10 +698,10 @@ const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28">
-      <div className="max-w-3xl mx-auto px-6">
+    <section className="py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <motion.div
-          className="text-center mb-12"
+          className="mb-10 text-center sm:mb-12"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -711,10 +711,10 @@ const FAQSection: React.FC = () => {
             <MessageCircle className="h-4 w-4" />
             {t('landing.faq.badge', 'FAQ')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl">
             {t('landing.faq.title', 'Frequently Asked Questions')}
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-base text-muted-foreground sm:text-lg">
             {t('landing.faq.subtitle', 'Everything you need to know')}
           </p>
         </motion.div>
@@ -769,8 +769,8 @@ const CTASection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =>
   const { t } = useTranslation();
 
   return (
-    <section className="py-20 md:py-28 bg-gray-50/50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="bg-gray-50/50 py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
           className="relative rounded-3xl overflow-hidden"
           initial="hidden"
@@ -785,18 +785,18 @@ const CTASection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =>
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
-          <div className="relative z-10 p-8 md:p-12 lg:p-16 text-center text-white">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <div className="relative z-10 p-6 text-center text-white sm:p-8 md:p-12 lg:p-16">
+            <h2 className="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
               {t('landing.cta.title')}
             </h2>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto mb-8">
+            <p className="mx-auto mb-8 max-w-2xl text-base text-white/80 sm:text-lg">
               {t('landing.cta.subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
                 size="lg"
                 onClick={onGetStarted}
-                className="w-full sm:w-auto h-14 px-10 bg-white text-primary hover:bg-white/90 rounded-xl font-semibold text-base shadow-xl shadow-black/10"
+                className="h-14 w-full rounded-xl bg-white px-10 text-base font-semibold text-primary shadow-xl shadow-black/10 hover:bg-white/90 sm:w-auto"
               >
                 {t('landing.cta.button')}
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -804,7 +804,7 @@ const CTASection: React.FC<{ onGetStarted: () => void }> = ({ onGetStarted }) =>
             </div>
 
             {/* Trust indicators */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-white/70 text-sm">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm text-white/70 sm:gap-6">
               <div className="flex items-center gap-2">
                 <Check className="h-4 w-4" />
                 <span>{t('landing.cta.noCreditCard', 'No credit card required')}</span>
@@ -830,18 +830,18 @@ const Footer: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="py-12 border-t border-gray-100 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+    <footer className="border-t border-gray-100 bg-white py-10 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mb-8 grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-primary to-cyan-500 flex items-center justify-center shadow-lg shadow-primary/20">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-cyan-500 shadow-lg shadow-primary/20">
                 <HeartPulse className="h-6 w-6 text-white" />
               </div>
-              <span className="font-bold text-2xl hero-text-gradient">{t('brand.name')}</span>
+              <span className="hero-text-gradient text-2xl font-bold">{t('brand.name')}</span>
             </div>
             <p className="text-muted-foreground mb-6 max-w-sm">{t('brand.tagline')}</p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-primary/5 text-primary border border-primary/10">
                 <Shield className="h-3.5 w-3.5" />
                 {t('landing.trust.hipaa')}
@@ -930,13 +930,13 @@ const Navigation: React.FC = () => {
         scrolled ? 'bg-white/95 backdrop-blur-xl shadow-sm border-b border-gray-100' : 'bg-transparent'
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          <Link to="/" className="flex items-center gap-2 sm:gap-3">
-            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-primary to-cyan-500 flex items-center justify-center shadow-md shadow-primary/20">
+          <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-cyan-500 shadow-md shadow-primary/20 sm:h-10 sm:w-10">
               <HeartPulse className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
             </div>
-            <span className="text-lg sm:text-xl font-bold hero-text-gradient">{t('brand.name')}</span>
+            <span className="hero-text-gradient truncate text-lg font-bold sm:text-xl">{t('brand.name')}</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
@@ -954,15 +954,15 @@ const Navigation: React.FC = () => {
             </a>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <LanguageSwitcher className="hidden sm:flex" />
-            <Button variant="ghost" size="sm" onClick={() => navigate('/login')} className="font-medium text-xs sm:text-sm px-2 sm:px-3">
+            <Button variant="ghost" size="sm" onClick={() => navigate('/login')} className="px-2 text-xs font-medium sm:px-3 sm:text-sm">
               {t('common.signIn')}
             </Button>
             <Button
               variant="hero"
               size="sm"
-              className="rounded-xl font-medium text-xs sm:text-sm px-3 sm:px-4"
+              className="max-w-[7rem] whitespace-normal rounded-xl px-3 text-xs font-medium leading-tight sm:max-w-none sm:px-4 sm:text-sm"
               onClick={() => navigate('/register')}
             >
               {t('landing.hero.cta')}

@@ -232,6 +232,8 @@ export const PatientRegister: React.FC = () => {
                   onKeyDown={handleKeyDown}
                   required
                   autoFocus
+                  autoComplete="given-name"
+                  enterKeyHint="next"
                   className="h-12 text-base bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                 />
               </div>
@@ -246,6 +248,8 @@ export const PatientRegister: React.FC = () => {
                   onChange={(e) => handleChange('lastName', e.target.value)}
                   onKeyDown={handleKeyDown}
                   required
+                  autoComplete="family-name"
+                  enterKeyHint="next"
                   className="h-12 text-base bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                 />
               </div>
@@ -295,6 +299,10 @@ export const PatientRegister: React.FC = () => {
                     onKeyDown={handleKeyDown}
                     required
                     autoComplete="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    inputMode="email"
+                    enterKeyHint="next"
                     autoFocus
                     className="h-12 text-base pl-10 bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                   />
@@ -313,6 +321,9 @@ export const PatientRegister: React.FC = () => {
                     value={formData.phone}
                     onChange={(e) => handleChange('phone', e.target.value)}
                     onKeyDown={handleKeyDown}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    enterKeyHint="next"
                     className="h-12 text-base pl-10 bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                   />
                 </div>
@@ -363,6 +374,7 @@ export const PatientRegister: React.FC = () => {
                     onKeyDown={handleKeyDown}
                     required
                     autoComplete="new-password"
+                    enterKeyHint="next"
                     autoFocus
                     className="h-12 text-base pl-10 bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                   />
@@ -383,6 +395,7 @@ export const PatientRegister: React.FC = () => {
                     onChange={(e) => handleChange('confirmPassword', e.target.value)}
                     required
                     autoComplete="new-password"
+                    enterKeyHint="done"
                     className="h-12 text-base pl-10 bg-gray-50/50 border-gray-200 focus:bg-white transition-colors"
                   />
                 </div>
@@ -422,7 +435,7 @@ export const PatientRegister: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex theme-patient">
+    <div className="flex min-h-screen min-h-[100dvh] overflow-x-hidden theme-patient">
       {/* Left Side - Branding & Features (Hidden on mobile) */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         {/* Gradient Background */}
@@ -508,16 +521,16 @@ export const PatientRegister: React.FC = () => {
       </div>
 
       {/* Right Side - Registration Form */}
-      <div className="flex-1 flex flex-col min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      <div className="flex min-h-screen min-h-[100dvh] flex-1 flex-col bg-gradient-to-br from-gray-50 to-white">
         {/* Mobile Header */}
-        <header className="lg:hidden p-4 flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-2 group">
-            <div className="h-9 w-9 rounded-xl healthcare-gradient flex items-center justify-center shadow-sm">
+        <header className="flex items-center justify-between gap-3 p-4 lg:hidden">
+          <Link to="/" className="group inline-flex min-w-0 items-center gap-2">
+            <div className="healthcare-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-sm">
               <HeartPulse className="h-5 w-5 text-white" />
             </div>
-            <span className="font-bold text-gradient">{t('brand.name')}</span>
+            <span className="text-gradient truncate font-bold">{t('brand.name')}</span>
           </Link>
-          <LanguageSwitcher />
+          <LanguageSwitcher className="shrink-0" />
         </header>
 
         {/* Desktop Language Switcher */}
@@ -526,10 +539,10 @@ export const PatientRegister: React.FC = () => {
         </div>
 
         {/* Main Content */}
-        <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
-          <div className="w-full max-w-md">
+        <main className="flex flex-1 items-start justify-center overflow-y-auto px-4 pb-6 pt-[clamp(1.5rem,6vh,4rem)] sm:px-6 sm:py-8 lg:items-center">
+          <div className="w-full max-w-[27rem]">
             {/* Step Indicator */}
-            <div className="mb-8">
+            <div className="mb-6 sm:mb-8">
               <StepIndicator currentStep={currentStep} totalSteps={TOTAL_STEPS} />
               <p className="text-center text-sm text-muted-foreground mt-3">
                 {t('register.stepIndicator', { current: currentStep + 1, total: TOTAL_STEPS })}
@@ -537,7 +550,7 @@ export const PatientRegister: React.FC = () => {
             </div>
 
             {/* Form Card */}
-            <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 p-6 sm:p-8">
+            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xl shadow-gray-200/50 sm:p-8">
               <form onSubmit={handleSubmit}>
                 {/* Error Message */}
                 <AnimatePresence mode="wait">
@@ -559,13 +572,13 @@ export const PatientRegister: React.FC = () => {
                 </AnimatePresence>
 
                 {/* Navigation Buttons */}
-                <div className="flex gap-3 mt-8">
+                <div className="mt-6 flex gap-3 sm:mt-8">
                   {currentStep > 0 && (
                     <Button
                       type="button"
                       variant="outline"
                       onClick={prevStep}
-                      className="h-12 px-6"
+                      className="h-12 shrink-0 px-4 sm:px-6"
                     >
                       <ArrowLeft className="h-4 w-4 mr-2" />
                       {t('common.back')}
@@ -576,7 +589,7 @@ export const PatientRegister: React.FC = () => {
                     <Button
                       type="button"
                       onClick={nextStep}
-                      className="flex-1 h-12 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white shadow-lg shadow-teal-500/25"
+                      className="h-12 flex-1 whitespace-normal bg-gradient-to-r from-teal-500 to-cyan-500 text-white shadow-lg shadow-teal-500/25 hover:from-teal-600 hover:to-cyan-600"
                     >
                       {t('common.next')}
                       <ArrowRight className="h-4 w-4 ml-2" />
@@ -585,7 +598,7 @@ export const PatientRegister: React.FC = () => {
                     <Button
                       type="submit"
                       disabled={loading}
-                      className="flex-1 h-12 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white shadow-lg shadow-teal-500/25"
+                      className="h-12 flex-1 whitespace-normal bg-gradient-to-r from-teal-500 to-cyan-500 text-white shadow-lg shadow-teal-500/25 hover:from-teal-600 hover:to-cyan-600"
                     >
                       {loading ? (
                         <>

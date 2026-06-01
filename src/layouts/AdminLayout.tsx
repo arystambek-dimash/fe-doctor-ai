@@ -118,7 +118,7 @@ export const AdminLayout: React.FC = () => {
   const { firstName, lastName } = user ? getUserNames(user) : { firstName: '', lastName: '' };
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
+    <div className="h-[100dvh] min-h-screen [overflow-x:clip] overflow-y-hidden bg-gray-50/50">
       {/* Subtle background pattern */}
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-50/50 via-transparent to-transparent pointer-events-none" />
 
@@ -261,7 +261,7 @@ export const AdminLayout: React.FC = () => {
       </aside>
 
       {/* Main content */}
-      <main className="lg:ml-72 min-h-screen">
+      <main className="ios-momentum-scroll h-full min-w-0 [overflow-x:clip] lg:ml-72">
         {/* Desktop header */}
         <header className="hidden lg:flex h-16 items-center justify-between px-6 border-b border-gray-100 bg-white/50 backdrop-blur-sm sticky top-0 z-30">
           <div className="flex items-center gap-4">
@@ -288,7 +288,7 @@ export const AdminLayout: React.FC = () => {
         </header>
 
         {/* Page content - extra padding for mobile bottom nav */}
-        <div className="p-4 pt-20 pb-24 lg:p-6 lg:pt-6 lg:pb-6">
+        <div className="max-w-full [overflow-x:clip] p-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-20 lg:p-6 lg:pb-6 lg:pt-6">
           <Outlet />
         </div>
       </main>
